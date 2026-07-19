@@ -47,13 +47,21 @@ npm run db:generate      초기 SQL 마이그레이션 생성
 - 모바일 `/home`: HTTP 200, 가로 넘침 없음, 콘솔 오류 없음
 - 기록 API: 생성 201 → 목록 확인 → 삭제 200 전체 흐름 통과
 
-## 남은 배포 작업
+## 저장·배포 상태
 
-1. 현재 변경을 Git 커밋으로 저장
-2. GitHub CLI 인증·리모트 상태를 확인하고 새 원격 저장소 또는 기존 원격에 push
-3. Sites 프로젝트 생성, 정확한 커밋을 버전으로 저장
-4. 우선 비공개 프로덕션 배포를 시도하고 배포 상태·핵심 URL 확인
-5. 실제 공개 운영 전 `docs/NEXT_PRIORITIES.md`의 필수 항목을 별도 진행
+- 로컬 Git `main`에 전체 MVP 커밋 완료
+- Sites 버전 1 비공개 프로덕션 배포 완료
+- 배포 주소:
+  `https://saram-memory-archive.tart-ox-3456.chatgpt.site`
+- GitHub 플러그인은 설치됐지만 현재 연결된 GitHub 계정/조직 설치가 0개라
+  GitHub 저장소 생성·push는 대기 중
+
+## 남은 작업
+
+1. GitHub 플러그인을 사용할 GitHub 계정 또는 조직에 연결
+2. 새 비공개 저장소를 만들거나 업로드할 기존 저장소 이름을 확정
+3. 로컬 `main`을 GitHub에 push
+4. 공개 운영 전 `docs/NEXT_PRIORITIES.md`의 필수 항목을 별도 진행
 
 ## 재개 명령
 
