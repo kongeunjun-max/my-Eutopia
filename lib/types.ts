@@ -59,6 +59,7 @@ export type ArchiveEntry = {
   contentOrigin: string;
   status: EntryStatus;
   publishedAt: string | null;
+  deletedAt: string | null;
   createdAt: string;
   updatedAt: string;
 };

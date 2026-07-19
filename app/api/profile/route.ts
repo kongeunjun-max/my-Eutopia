@@ -29,6 +29,8 @@ export async function POST(request: Request) {
 
     const existing = await getProfileByUserId(user.id);
     const discoverable = input.publicPageEnabled && input.discoverable ? 1 : 0;
+    const searchIndexable =
+      input.publicPageEnabled && input.searchIndexable ? 1 : 0;
     if (existing) {
       await db
         .prepare(
@@ -45,7 +47,7 @@ export async function POST(request: Request) {
           input.biography,
           input.publicPageEnabled ? 1 : 0,
           discoverable,
-          input.searchIndexable ? 1 : 0,
+          searchIndexable,
           input.themePreference,
           user.id,
         )
@@ -71,7 +73,7 @@ export async function POST(request: Request) {
             input.biography,
             input.publicPageEnabled ? 1 : 0,
             discoverable,
-            input.searchIndexable ? 1 : 0,
+            searchIndexable,
             input.themePreference,
           ),
         db
